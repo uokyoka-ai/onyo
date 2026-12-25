@@ -1358,3 +1358,14 @@ body.reader-page .home-center {
   backdrop-filter: blur(3px);
   -webkit-backdrop-filter: blur(3px);
 }
+
+/* Match launch button frame/color to search button */
+body.reader-page .btn-launch {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--ink);
+}
+
+body.reader-page .btn-launch:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
