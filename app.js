@@ -21,9 +21,6 @@
     video: document.getElementById('camera-video'),
     canvas: document.getElementById('decode-canvas'),
     viewfinder: document.getElementById('viewfinder'),
-    status: document.getElementById('scanner-status'),
-    fileInput: document.getElementById('input-scan-file'),
-    fileInputError: document.getElementById('input-scan-file-error'),
     errorCard: document.getElementById('camera-error-card'),
     errorTitle: document.getElementById('camera-error-title'),
     errorMessage: document.getElementById('camera-error-message'),
@@ -82,11 +79,6 @@
     wipeCanvas();
   }
 
-  function setStatus(message, isError = false) {
-    els.status.textContent = message;
-    els.status.classList.toggle('is-error', isError);
-  }
-
   // ---------------------------------------------------------------------------
   // カメラ制御
   // ---------------------------------------------------------------------------
@@ -120,15 +112,11 @@
     els.errorMessage.textContent = message;
     els.errorCard.hidden = false;
     els.viewfinder.hidden = true;
-    const bottom = document.querySelector('.scanner-bottom');
-    if (bottom) bottom.hidden = true;
   }
 
   function hideCameraError() {
     els.errorCard.hidden = true;
     els.viewfinder.hidden = false;
-    const bottom = document.querySelector('.scanner-bottom');
-    if (bottom) bottom.hidden = false;
   }
 
   async function detectCameraCount() {
@@ -164,12 +152,11 @@
     stopCamera();
     hideCameraError();
     showScreen('scanner');
-    setStatus('カメラを起動しています…');
 
     if (!window.isSecureContext && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
       showCameraError(
         'HTTPS接続が必要です',
-        'カメラ機能は HTTPS（GitHub Pages など）または localhost でのみ動作します。画像ファイルから読み取ることもできます。'
+        'カメラ機能は HTTPS（GitHub Pages など）または localhost でのみ動作します。'
       );
       return;
     }
@@ -177,7 +164,7 @@
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       showCameraError(
         'カメラに対応していないブラウザです',
-        '別のモダンブラウザで開くか、「画像ファイルから読み取る」をお試しください。'
+        '別のモダンブラウザで開いてください。'
       );
       return;
     }
@@ -199,7 +186,6 @@
       checkTorchSupport(stream);
       await detectCameraCount();
 
-      setStatus('専用コードを枠内に合わせてください');
       scanning = true;
       lastScanAt = 0;
       rafId = requestAnimationFrame(scanLoop);
@@ -212,7 +198,7 @@
       } else if (err && (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError')) {
         showCameraError(
           'カメラが見つかりません',
-          '利用可能なカメラが見つかりません。「画像ファイルから読み取る」をお試しください。'
+          '利用可能なカメラが見つかりません。'
         );
       } else {
         showCameraError(
@@ -294,55 +280,6 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 画像ファイルから一時読み取り（送信・保存ゼロ）
-  // ---------------------------------------------------------------------------
-  function handleImageFile(file) {
-    if (!file) return;
-    const objectUrl = URL.createObjectURL(file);
-    const img = new Image();
-
-    const cleanup = () => {
-      URL.revokeObjectURL(objectUrl);
-      els.fileInput.value = '';
-      els.fileInputError.value = '';
-    };
-
-    img.onload = () => {
-      const maxDim = 1000;
-      const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
-      const tw = Math.max(1, Math.round(img.width * scale));
-      const th = Math.max(1, Math.round(img.height * scale));
-      els.canvas.width = tw;
-      els.canvas.height = th;
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(0, 0, tw, th);
-      ctx.drawImage(img, 0, 0, tw, th);
-      const imgData = ctx.getImageData(0, 0, tw, th);
-      const res = window.SealCode.decodeImageData(imgData, { maxDim: 920, deepSearch: true });
-      cleanup();
-      wipeCanvas();
-
-      if (res && res.ok) {
-        hideCameraError();
-        handleDecodedResult(res);
-      } else {
-        setStatus('専用コードが見つかりませんでした（通常QRには対応していません）', true);
-        if (!els.errorCard.hidden) {
-          els.errorTitle.textContent = '専用コードが見つかりませんでした';
-          els.errorMessage.textContent = '通常のQRコードではなく、このサイト専用のコード画像を選択してください。';
-        }
-      }
-    };
-
-    img.onerror = () => {
-      cleanup();
-      setStatus('画像を読み込めませんでした', true);
-    };
-
-    img.src = objectUrl;
-  }
-
-  // ---------------------------------------------------------------------------
   // イベントリスナー
   // ---------------------------------------------------------------------------
   els.btnStartCamera.addEventListener('click', startCamera);
@@ -378,14 +315,6 @@
       torchOn = false;
       els.btnToggleTorch.classList.remove('is-active');
     }
-  });
-
-  els.fileInput.addEventListener('change', (e) => {
-    handleImageFile(e.target.files && e.target.files[0]);
-  });
-
-  els.fileInputError.addEventListener('change', (e) => {
-    handleImageFile(e.target.files && e.target.files[0]);
   });
 
   // パスフレーズ復号

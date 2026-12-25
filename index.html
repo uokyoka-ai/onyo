@@ -5,27 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="通常のカメラでは読み取れない専用2Dコードを読み取り、テキストを表示するWebリーダー。読み取ったデータは一切保存・蓄積されません。">
-  <meta name="theme-color" content="#f5f4f0">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='5' fill='%23f5f4f0'/%3E%3Crect x='4' y='4' width='16' height='16' rx='2' stroke='%23172a45' stroke-width='2.4'/%3E%3Crect x='10.2' y='10.2' width='3.6' height='3.6' rx='0.6' fill='%23172a45'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#07090d">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='5' fill='%2307090d'/%3E%3Crect x='4' y='4' width='16' height='16' rx='2' stroke='%23e8e6df' stroke-width='2.4'/%3E%3Crect x='10.2' y='10.2' width='3.6' height='3.6' rx='0.6' fill='%23e8e6df'/%3E%3C/svg%3E">
   <title>SealCode — 専用コードリーダー</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="reader-page">
   <!-- ホーム画面：中央に「カメラを起動する」ボタン -->
   <main id="screen-home" class="screen home-screen" aria-label="ホーム画面">
-    <header class="home-spacer-top">
-      <div class="brand-wordmark">
-        <svg class="brand-glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <rect x="2" y="2" width="20" height="20" rx="3" stroke="currentColor" stroke-width="2.4"/>
-          <rect x="10.2" y="10.2" width="3.6" height="3.6" rx="0.8" fill="currentColor"/>
-        </svg>
-        <span>SEALCODE</span>
-      </div>
-    </header>
-
     <section class="home-center">
       <div class="home-title-group">
         <div class="home-emblem" aria-hidden="true">
@@ -45,8 +35,6 @@
             <rect x="18" y="26" width="4" height="4" fill="currentColor" opacity="0.85"/>
           </svg>
         </div>
-        <h1 class="home-title">専用コードリーダー</h1>
-        <p class="home-subtitle">通常のカメラでは反応しない専用コードを読み取り、対応するテキストを表示します。</p>
       </div>
 
       <button id="btn-start-camera" type="button" class="btn-launch">
@@ -58,14 +46,6 @@
       </button>
     </section>
 
-    <footer class="home-footer">
-      <p class="privacy-note">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-        </svg>
-        <span>読み込んだコードやテキストは保存・送信されません</span>
-      </p>
-    </footer>
   </main>
 
   <!-- カメラ読み取り画面 -->
@@ -109,21 +89,6 @@
         </div>
       </div>
 
-      <div class="scanner-bottom">
-        <p id="scanner-status" class="scanner-status" role="status" aria-live="polite">
-          専用コードを枠内に合わせてください
-        </p>
-
-        <label class="file-trigger-label" for="input-scan-file">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-            <circle cx="8.5" cy="8.5" r="1.5"/>
-            <polyline points="21 15 16 10 5 21"/>
-          </svg>
-          <span>画像から読み取る</span>
-          <input id="input-scan-file" type="file" accept="image/*" class="sr-only-input">
-        </label>
-      </div>
     </div>
 
     <!-- カメラ起動エラー時 -->
@@ -132,10 +97,6 @@
       <p id="camera-error-message">ブラウザのカメラ許可を確認してから、もう一度お試しください。</p>
       <div class="camera-error-actions">
         <button id="btn-retry-camera" type="button" class="btn btn-on-dark">再試行する</button>
-        <label class="btn btn-outline-dark" for="input-scan-file-error" style="cursor: pointer;">
-          画像ファイルから読み取る
-          <input id="input-scan-file-error" type="file" accept="image/*" class="sr-only-input">
-        </label>
         <button id="btn-error-home" type="button" class="btn btn-outline-dark">ホームに戻る</button>
       </div>
     </div>
