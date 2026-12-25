@@ -990,7 +990,8 @@ body.reader-page .search-topbar {
   background: rgba(10, 12, 16, 0.96);
 }
 
-body.reader-page .search-home-btn {
+body.reader-page .search-home-btn,
+body.reader-page .search-back-btn {
   flex-shrink: 0;
   min-height: 44px;
   padding: 10px 14px;
@@ -1000,6 +1001,10 @@ body.reader-page .search-home-btn {
   color: var(--ink);
   font-weight: 600;
   white-space: nowrap;
+}
+
+body.reader-page .search-back-btn:disabled {
+  opacity: 0.4;
 }
 
 body.reader-page .search-form {
@@ -1070,6 +1075,17 @@ body.reader-page .search-frame {
   background: #ffffff;
 }
 
+@media (max-width: 560px) {
+  body.reader-page .search-topbar {
+    flex-wrap: wrap;
+  }
+
+  body.reader-page .search-form {
+    order: 3;
+    flex-basis: 100%;
+  }
+}
+
 @media (max-width: 420px) {
   body.reader-page .search-topbar {
     gap: 8px;
@@ -1077,7 +1093,8 @@ body.reader-page .search-frame {
     padding-right: 10px;
   }
 
-  body.reader-page .search-home-btn {
+  body.reader-page .search-home-btn,
+  body.reader-page .search-back-btn {
     padding: 10px;
     font-size: 0.88rem;
   }

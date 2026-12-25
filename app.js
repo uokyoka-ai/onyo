@@ -18,6 +18,7 @@
     btnStartCamera: document.getElementById('btn-start-camera'),
     btnOpenSearch: document.getElementById('btn-open-search'),
     btnSearchHome: document.getElementById('btn-search-home'),
+    btnSearchBack: document.getElementById('btn-search-back'),
     searchForm: document.getElementById('search-form'),
     searchInput: document.getElementById('input-search-query'),
     searchFrame: document.getElementById('search-frame'),
@@ -89,17 +90,52 @@
   // ---------------------------------------------------------------------------
   // 検索画面（結果はサイト内の枠内でのみ表示する）
   // ---------------------------------------------------------------------------
+  let lastSearchQuery = '';
+  let searchFrameDepth = 0;
+  let searchResultsPending = false;
+  let searchBackPending = false;
+
   function openSearch() {
     showScreen('search');
     els.searchInput.focus();
   }
 
   function closeSearch() {
+    lastSearchQuery = '';
+    searchFrameDepth = 0;
+    searchResultsPending = false;
+    searchBackPending = false;
+    els.btnSearchBack.disabled = true;
     els.searchFrame.src = 'about:blank';
     els.searchFrame.hidden = true;
     els.searchPlaceholder.hidden = false;
     els.searchInput.value = '';
     showScreen('home');
+  }
+
+  function runSearch(query) {
+    lastSearchQuery = query;
+    searchFrameDepth = 0;
+    searchResultsPending = true;
+    searchBackPending = false;
+    els.btnSearchBack.disabled = false;
+    els.searchPlaceholder.hidden = true;
+    els.searchFrame.hidden = false;
+    els.searchFrame.src = 'https://websearch.excite.co.jp/?q=' + encodeURIComponent(query);
+  }
+
+  function searchBack() {
+    if (!lastSearchQuery) return;
+    if (searchFrameDepth > 1) {
+      searchBackPending = true;
+      try {
+        els.searchFrame.contentWindow.history.back();
+        return;
+      } catch (e) {
+        searchBackPending = false;
+      }
+    }
+    runSearch(lastSearchQuery);
   }
 
   // ---------------------------------------------------------------------------
@@ -311,6 +347,21 @@
 
   els.btnSearchHome.addEventListener('click', closeSearch);
 
+  els.btnSearchBack.addEventListener('click', searchBack);
+
+  els.searchFrame.addEventListener('load', () => {
+    if (!lastSearchQuery || els.searchFrame.hidden) return;
+    if (searchBackPending) {
+      searchBackPending = false;
+      searchFrameDepth = Math.max(1, searchFrameDepth - 1);
+    } else if (searchResultsPending) {
+      searchResultsPending = false;
+      searchFrameDepth = 1;
+    } else {
+      searchFrameDepth += 1;
+    }
+  });
+
   els.searchForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const query = els.searchInput.value.trim();
@@ -318,9 +369,7 @@
       els.searchInput.focus();
       return;
     }
-    els.searchPlaceholder.hidden = true;
-    els.searchFrame.hidden = false;
-    els.searchFrame.src = 'https://search2.lycos.com/search?kw=' + encodeURIComponent(query);
+    runSearch(query);
   });
 
   els.btnCloseScanner.addEventListener('click', () => {

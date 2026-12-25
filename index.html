@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261226-search">
+  <link rel="stylesheet" href="style.css?v=20261226-search2">
 </head>
 <body class="reader-page">
   <!-- ホーム画面：中央に「カメラを起動する」ボタン -->
@@ -113,6 +113,7 @@
   <!-- 検索画面（サイト内の枠内でのみ表示し、外部へは開けない） -->
   <section id="screen-search" class="screen search-screen" aria-label="検索画面" hidden>
     <div class="search-topbar">
+      <button id="btn-search-back" type="button" class="search-back-btn" disabled>戻る</button>
       <button id="btn-search-home" type="button" class="search-home-btn">ホームに戻る</button>
       <form id="search-form" class="search-form" role="search">
         <input id="input-search-query" type="search" class="search-input" placeholder="検索ワードを入力" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="検索ワード">
@@ -164,6 +165,6 @@
   </main>
 
   <script src="codec.js"></script>
-  <script src="app.js?v=20261226-search"></script>
+  <script src="app.js?v=20261226-search2"></script>
 </body>
 </html>
