@@ -1384,3 +1384,18 @@ body.reader-page .btn-search-open span {
   display: inline-block;
   transform: scaleY(1.22);
 }
+
+/* Base font for reader pages (home buttons keep Mincho) */
+body.reader-page {
+  font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+}
+
+body.reader-page button,
+body.reader-page input {
+  font-family: inherit;
+}
+
+body.reader-page .btn-launch,
+body.reader-page .btn-search-open {
+  font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
+}
