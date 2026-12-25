@@ -1399,3 +1399,20 @@ body.reader-page .btn-launch,
 body.reader-page .btn-search-open {
   font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
 }
+
+/* Remove white lines on home; square buttons with black border */
+body.reader-page .home-center {
+  border: none;
+}
+
+body.reader-page .home-center::before,
+body.reader-page .home-center::after {
+  display: none;
+}
+
+body.reader-page .btn-launch,
+body.reader-page .btn-search-open {
+  clip-path: none;
+  border: 1.5px solid #000;
+  border-radius: 0;
+}
