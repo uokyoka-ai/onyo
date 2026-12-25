@@ -17,13 +17,40 @@
   'use strict';
 
   // ---------------------------------------------------------------------------
-  // サイト固有キー（GitHub Pages公開時に独自の文字列へ変更できます）
+  // onyo 専用キー & オリジン束縛（他サイト・別クローンでは復号不可）
   // ---------------------------------------------------------------------------
-  const DEFAULT_APP_KEY = 'sealcode-v1::jp-private-matrix::2026-default-key';
+  const DEFAULT_APP_KEY = 'onyo-4f36c1a1cc3a9b714a260ec69ae8cf4665a2ed6d3f9c02d4b0cf67d3eb4ea0cf';
+  const CANONICAL_SITE_SCOPE = 'https://uokyoka-ai.github.io/onyo';
+
+  function getRuntimeOriginScope() {
+    if (typeof window === 'undefined' || !window.location) {
+      return CANONICAL_SITE_SCOPE;
+    }
+    const { origin, hostname, pathname } = window.location;
+    if (hostname === 'localhost' || hostname === '127.0.0.1') {
+      return CANONICAL_SITE_SCOPE;
+    }
+    if (
+      origin === 'https://uokyoka-ai.github.io' &&
+      (pathname === '/onyo' || pathname.startsWith('/onyo/'))
+    ) {
+      return CANONICAL_SITE_SCOPE;
+    }
+    const firstSeg = (pathname || '/').split('/').filter(Boolean)[0] || '';
+    return firstSeg ? `${origin}/${firstSeg}` : origin;
+  }
+
+  function isAuthorizedOrigin() {
+    return getRuntimeOriginScope() === CANONICAL_SITE_SCOPE;
+  }
+
+  function resolveEffectiveKey(options = {}) {
+    const appKey = options.appKey || DEFAULT_APP_KEY;
+    const scope = options.originScope || getRuntimeOriginScope();
+    return `${appKey}::${scope}`;
+  }
 
   // フォーマット定数
-  const MAGIC_0 = 0x53; // 'S'
-  const MAGIC_1 = 0xC1; // version 1
   const FLAG_ENCRYPTED = 0x01;
   const HEADER_SIZE = 5; // magic(2) + flags(1) + length(2)
   const CRC_SIZE = 2;
@@ -155,6 +182,26 @@
       stream[i] = rng() & 0xff;
     }
     return stream;
+  }
+
+  function getSiteMagic(key) {
+    const rng = createRng(hashSeed(`magic::${key}`));
+    const v = rng();
+    return [v & 0xff, (v >>> 8) & 0xff];
+  }
+
+  function getSpatialMaskParams(key) {
+    const rng = createRng(hashSeed(`mask::${key}`));
+    return {
+      a: (rng() % 7) + 1,
+      b: (rng() % 7) + 1,
+      c: rng() & 1,
+      d: (rng() % 3) + 1,
+    };
+  }
+
+  function evalSpatialMask(r, c, m) {
+    return ((r * m.a + c * m.b + r * c * m.d + m.c) & 1);
   }
 
   // ---------------------------------------------------------------------------
@@ -511,7 +558,9 @@
   // エンコード
   // ---------------------------------------------------------------------------
   function encodeBytes(payloadBytes, options = {}) {
-    const appKey = options.appKey || DEFAULT_APP_KEY;
+    const appKey = resolveEffectiveKey(options);
+    const [magic0, magic1] = getSiteMagic(appKey);
+    const maskParams = getSpatialMaskParams(appKey);
     const encrypted = Boolean(options.encrypted);
 
     const versionInfo = VERSIONS.map((v) => getVersionInfo(v.size)).find(
@@ -524,8 +573,8 @@
 
     const { size, dataCapacity, totalBytes } = versionInfo;
     const frame = new Uint8Array(dataCapacity);
-    frame[0] = MAGIC_0;
-    frame[1] = MAGIC_1;
+    frame[0] = magic0;
+    frame[1] = magic1;
     frame[2] = encrypted ? FLAG_ENCRYPTED : 0x00;
     frame[3] = (payloadBytes.length >> 8) & 0xff;
     frame[4] = payloadBytes.length & 0xff;
@@ -584,12 +633,11 @@
       rawBits[i] = extraRng() & 1;
     }
 
-    // ビット順シャッフル & 空間マスク（バースト傷・反射の分散 + 難読化）
+    // ビット順シャッフル & サイト固有空間マスク（バースト傷・反射の分散 + 他サイト非互換化）
     const perm = getBitPermutation(numBits, appKey, size);
     for (let i = 0; i < numBits; i++) {
       const [r, c] = coords[perm[i]];
-      const spatialMask = ((r * 3 + c * 5 + r * c) & 1);
-      matrix[r][c] = rawBits[i] ^ spatialMask;
+      matrix[r][c] = rawBits[i] ^ evalSpatialMask(r, c, maskParams);
     }
 
     return {
@@ -662,7 +710,9 @@
   // マトリックス直接デコード（4回転対応）
   // ---------------------------------------------------------------------------
   function decodeMatrixSingle(matrix, size, options = {}) {
-    const appKey = options.appKey || DEFAULT_APP_KEY;
+    const appKey = resolveEffectiveKey(options);
+    const [magic0, magic1] = getSiteMagic(appKey);
+    const maskParams = getSpatialMaskParams(appKey);
     const versionInfo = getVersionInfo(size);
     if (!versionInfo) return null;
 
@@ -674,8 +724,7 @@
     const scrambled = new Uint8Array(totalBytes);
     for (let i = 0; i < totalBytes * 8; i++) {
       const [r, c] = coords[perm[i]];
-      const spatialMask = ((r * 3 + c * 5 + r * c) & 1);
-      const bit = (matrix[r][c] & 1) ^ spatialMask;
+      const bit = (matrix[r][c] & 1) ^ evalSpatialMask(r, c, maskParams);
       scrambled[i >> 3] |= bit << (7 - (i & 7));
     }
 
@@ -689,7 +738,7 @@
     if (!rsResult) return null;
 
     const frame = rsResult.data;
-    if (frame[0] !== MAGIC_0 || frame[1] !== MAGIC_1) return null;
+    if (frame[0] !== magic0 || frame[1] !== magic1) return null;
 
     const flags = frame[2];
     if ((flags & ~FLAG_ENCRYPTED) !== 0) return null;
@@ -1325,6 +1374,9 @@
 
   return {
     DEFAULT_APP_KEY,
+    CANONICAL_SITE_SCOPE,
+    getRuntimeOriginScope,
+    isAuthorizedOrigin,
     MARKER_SIZE,
     MARKER_PATTERN,
     VERSIONS,

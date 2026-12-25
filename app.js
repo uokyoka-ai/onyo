@@ -30,19 +30,13 @@
     btnRetryCamera: document.getElementById('btn-retry-camera'),
     btnErrorHome: document.getElementById('btn-error-home'),
 
-    resultIcon: document.getElementById('result-icon'),
-    iconCheck: document.getElementById('icon-check'),
-    iconLock: document.getElementById('icon-lock'),
-    resultTitle: document.getElementById('result-title'),
+    resultLockHeader: document.getElementById('result-lock-header'),
     plainArea: document.getElementById('result-plain-area'),
     decodedText: document.getElementById('decoded-text'),
     unlockForm: document.getElementById('unlock-form'),
     unlockInput: document.getElementById('input-unlock-pass'),
     unlockError: document.getElementById('unlock-error'),
     btnUnlockSubmit: document.getElementById('btn-unlock-submit'),
-    btnCopy: document.getElementById('btn-copy-text'),
-    copyLabel: document.getElementById('copy-label'),
-    btnScanAgain: document.getElementById('btn-scan-again'),
     btnResultHome: document.getElementById('btn-result-home'),
   };
 
@@ -54,9 +48,7 @@
   let currentFacing = 'environment';
   let torchOn = false;
   let hasMultipleCameras = false;
-  let currentPlainText = null;
   let pendingEncryptedBytes = null;
-  let copyTimer = null;
 
   const ctx = els.canvas.getContext('2d', { willReadFrequently: true });
 
@@ -78,7 +70,6 @@
   }
 
   function wipeResultMemory() {
-    currentPlainText = null;
     if (pendingEncryptedBytes) {
       pendingEncryptedBytes.fill(0);
       pendingEncryptedBytes = null;
@@ -87,11 +78,7 @@
     els.unlockInput.value = '';
     els.unlockError.textContent = '';
     els.unlockError.hidden = true;
-    if (copyTimer) {
-      clearTimeout(copyTimer);
-      copyTimer = null;
-    }
-    els.copyLabel.textContent = 'テキストをコピー';
+    els.resultLockHeader.hidden = true;
     wipeCanvas();
   }
 
@@ -250,13 +237,8 @@
 
     if (res.encrypted) {
       pendingEncryptedBytes = new Uint8Array(res.payloadBytes);
-      currentPlainText = null;
-      els.resultIcon.classList.add('is-locked');
-      els.iconCheck.hidden = true;
-      els.iconLock.hidden = false;
-      els.resultTitle.textContent = '合言葉が必要です';
+      els.resultLockHeader.hidden = false;
       els.plainArea.hidden = true;
-      els.btnCopy.hidden = true;
       els.unlockForm.hidden = false;
       els.unlockInput.value = '';
       els.unlockError.hidden = true;
@@ -265,15 +247,10 @@
       return;
     }
 
-    currentPlainText = res.text;
     pendingEncryptedBytes = null;
-    els.resultIcon.classList.remove('is-locked');
-    els.iconCheck.hidden = false;
-    els.iconLock.hidden = true;
-    els.resultTitle.textContent = '読み取り完了';
-    els.decodedText.textContent = currentPlainText;
+    els.resultLockHeader.hidden = true;
+    els.decodedText.textContent = res.text;
     els.plainArea.hidden = false;
-    els.btnCopy.hidden = false;
     els.unlockForm.hidden = true;
     showScreen('result');
   }
@@ -434,14 +411,9 @@
       pendingEncryptedBytes = null;
       els.unlockInput.value = '';
 
-      currentPlainText = text;
-      els.resultIcon.classList.remove('is-locked');
-      els.iconCheck.hidden = false;
-      els.iconLock.hidden = true;
-      els.resultTitle.textContent = '読み取り完了';
-      els.decodedText.textContent = currentPlainText;
+      els.resultLockHeader.hidden = true;
+      els.decodedText.textContent = text;
       els.plainArea.hidden = false;
-      els.btnCopy.hidden = false;
       els.unlockForm.hidden = true;
     } catch (_) {
       els.unlockError.textContent = '合言葉が正しくありません。もう一度ご確認ください。';
@@ -450,32 +422,6 @@
       els.btnUnlockSubmit.disabled = false;
       els.btnUnlockSubmit.textContent = '復号して表示する';
     }
-  });
-
-  els.btnCopy.addEventListener('click', async () => {
-    if (!currentPlainText) return;
-    try {
-      await navigator.clipboard.writeText(currentPlainText);
-      els.copyLabel.textContent = 'コピーしました';
-    } catch (_) {
-      // Clipboard API非対応環境向けフォールバック
-      const range = document.createRange();
-      range.selectNodeContents(els.decodedText);
-      const sel = window.getSelection();
-      sel.removeAllRanges();
-      sel.addRange(range);
-      els.copyLabel.textContent = '選択しました（コピーしてください）';
-    }
-    if (copyTimer) clearTimeout(copyTimer);
-    copyTimer = setTimeout(() => {
-      els.copyLabel.textContent = 'テキストをコピー';
-      copyTimer = null;
-    }, 2200);
-  });
-
-  els.btnScanAgain.addEventListener('click', () => {
-    wipeResultMemory();
-    startCamera();
   });
 
   els.btnResultHome.addEventListener('click', () => {
