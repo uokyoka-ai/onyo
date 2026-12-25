@@ -44,6 +44,14 @@
         </svg>
         <span>カメラを起動する</span>
       </button>
+
+      <button id="btn-open-search" type="button" class="btn-search-open">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <line x1="21" y1="21" x2="16.5" y2="16.5"/>
+        </svg>
+        <span>検索する</span>
+      </button>
     </section>
 
   </main>
@@ -99,6 +107,21 @@
         <button id="btn-retry-camera" type="button" class="btn btn-on-dark">再試行する</button>
         <button id="btn-error-home" type="button" class="btn btn-outline-dark">ホームに戻る</button>
       </div>
+    </div>
+  </section>
+
+  <!-- 検索画面（サイト内の枠内でのみ表示し、外部へは開けない） -->
+  <section id="screen-search" class="screen search-screen" aria-label="検索画面" hidden>
+    <div class="search-topbar">
+      <button id="btn-search-home" type="button" class="search-home-btn">ホームに戻る</button>
+      <form id="search-form" class="search-form" role="search">
+        <input id="input-search-query" type="search" class="search-input" placeholder="検索ワードを入力" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="検索ワード">
+        <button id="btn-search-submit" type="submit" class="search-submit-btn">検索</button>
+      </form>
+    </div>
+    <div class="search-frame-wrap">
+      <p id="search-placeholder" class="search-placeholder">検索ワードを入力してください</p>
+      <iframe id="search-frame" class="search-frame" title="検索結果" sandbox="allow-scripts allow-forms allow-same-origin" referrerpolicy="no-referrer" hidden></iframe>
     </div>
   </section>
 

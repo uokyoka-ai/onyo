@@ -933,6 +933,160 @@ body.reader-page .viewfinder {
   box-shadow: 0 0 0 9999px rgba(2, 3, 6, 0.62);
 }
 
+/* Search Screen — in-site web search (index.html only) */
+body.reader-page .home-center {
+  gap: 20px;
+}
+
+body.reader-page .btn-search-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 300px;
+  min-height: 56px;
+  padding: 14px 28px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: transform 0.16s var(--ease-out), background-color 0.18s ease;
+}
+
+body.reader-page .btn-search-open svg {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+}
+
+body.reader-page .btn-search-open:hover {
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateY(-1px);
+}
+
+body.reader-page .btn-search-open:active {
+  transform: translateY(0) scale(0.985);
+}
+
+body.reader-page .search-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+body.reader-page .search-topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: max(14px, env(safe-area-inset-top)) 14px 12px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(10, 12, 16, 0.96);
+}
+
+body.reader-page .search-home-btn {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+body.reader-page .search-form {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+  min-width: 0;
+}
+
+body.reader-page .search-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+body.reader-page .search-input::placeholder {
+  color: var(--ink-tertiary);
+}
+
+body.reader-page .search-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+body.reader-page .search-submit-btn {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: #0a0c10;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+body.reader-page .search-frame-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: var(--bg-subtle);
+}
+
+body.reader-page .search-placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 24px;
+  color: var(--ink-tertiary);
+  font-size: 0.94rem;
+  text-align: center;
+}
+
+body.reader-page .search-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #ffffff;
+}
+
+@media (max-width: 420px) {
+  body.reader-page .search-topbar {
+    gap: 8px;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  body.reader-page .search-home-btn {
+    padding: 10px;
+    font-size: 0.88rem;
+  }
+
+  body.reader-page .search-submit-btn {
+    padding: 10px 12px;
+  }
+}
+
 /* ==========================================================================
    Responsive & Print
    ========================================================================== */
