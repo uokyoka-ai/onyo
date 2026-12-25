@@ -1369,3 +1369,18 @@ body.reader-page .btn-launch {
 body.reader-page .btn-launch:hover {
   background: rgba(255, 255, 255, 0.07);
 }
+
+/* Button typography: bold, tall Mincho with tight letter spacing */
+body.reader-page .btn-launch,
+body.reader-page .btn-search-open {
+  font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+body.reader-page .btn-launch span,
+body.reader-page .btn-search-open span {
+  display: inline-block;
+  transform: scaleY(1.22);
+}
