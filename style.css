@@ -603,6 +603,11 @@ a {
   -webkit-user-select: text;
 }
 
+.result-home-btn {
+  width: 100%;
+  min-height: 52px;
+}
+
 .result-actions {
   display: flex;
   flex-direction: column;

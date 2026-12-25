@@ -91,7 +91,7 @@
           </div>
         </div>
 
-        <p id="spec-line" class="spec-line no-print">通常QRリーダー非対応（独自 1:2:1:2:1 構造）</p>
+        <p id="spec-line" class="spec-line no-print">通常QR・他サイト非対応（onyo専用 1:2:1:2:1 構造）</p>
 
         <div class="preview-actions no-print">
           <button id="btn-download" type="button" class="btn btn-primary" disabled>
@@ -102,9 +102,9 @@
           </button>
         </div>
 
-        <div class="info-note no-print" style="text-align: left; width: 100%;">
-          <strong>独自運用したい場合：</strong>
-          公開リポジトリの <code>codec.js</code> 内にある <code>DEFAULT_APP_KEY</code> を任意の文字列に変更すると、同じプログラムを使った別サイトでも読み取れない完全専用仕様になります。また、<code>generator.html</code> を公開せずに手元だけで生成することもできます。
+        <div id="site-lock-note" class="info-note no-print" style="text-align: left; width: 100%;">
+          <strong>別サイト非互換・専用保護：</strong>
+          生成されるコードは <code>https://uokyoka-ai.github.io/onyo/</code> 専用のランダムキー・オリジン束縛・独自マジックバイト・独自空間マスクで符号化されます。通常のカメラや別ドメインへコピーしたサイトでは読み取れません。
         </div>
       </section>
     </main>

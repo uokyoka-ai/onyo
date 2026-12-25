@@ -65,10 +65,6 @@
         </svg>
         <span>読み込んだコードやテキストは保存・送信されません</span>
       </p>
-      <a id="link-generator" href="generator.html" class="subtle-link">
-        <span>専用コードを作成する</span>
-        <span aria-hidden="true">→</span>
-      </a>
     </footer>
   </main>
 
@@ -145,28 +141,23 @@
     </div>
   </section>
 
-  <!-- 読み取り結果画面（メモリ上のみ表示・破棄可能） -->
+  <!-- 読み取り結果画面（テキストと「ホームに戻る」ボタンのみ表示・メモリ破棄） -->
   <main id="screen-result" class="screen result-screen" aria-label="読み取り結果画面" hidden>
     <article class="result-card">
-      <div class="result-header">
+      <!-- パスフレーズ保護コード時のみ表示 -->
+      <div id="result-lock-header" class="result-header" hidden>
         <div class="result-heading-wrap">
-          <div id="result-icon" class="result-icon" aria-hidden="true">
-            <svg id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12"/>
-            </svg>
-            <svg id="icon-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" hidden>
+          <div class="result-icon is-locked" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
               <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
             </svg>
           </div>
-          <div>
-            <h2 id="result-title" class="result-title">読み取り完了</h2>
-            <p class="result-meta">一時的に表示中（閉じると完全に消去されます）</p>
-          </div>
+          <h2 class="result-title">合言葉が必要です</h2>
         </div>
       </div>
 
-      <!-- 通常表示 -->
+      <!-- 通常表示：テキストのみ -->
       <div id="result-plain-area">
         <div class="decoded-box">
           <p id="decoded-text" class="decoded-text"></p>
@@ -184,19 +175,7 @@
         <button id="btn-unlock-submit" type="submit" class="btn btn-primary">復号して表示する</button>
       </form>
 
-      <div class="result-actions">
-        <button id="btn-copy-text" type="button" class="btn btn-primary">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-          </svg>
-          <span id="copy-label">テキストをコピー</span>
-        </button>
-        <div class="result-actions-row">
-          <button id="btn-scan-again" type="button" class="btn btn-secondary">もう一度読み取る</button>
-          <button id="btn-result-home" type="button" class="btn btn-ghost">ホームに戻る</button>
-        </div>
-      </div>
+      <button id="btn-result-home" type="button" class="btn btn-primary result-home-btn">ホームに戻る</button>
     </article>
   </main>
 

@@ -55,7 +55,13 @@
     if (previewCanvas.width > 0) {
       ctx.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
     }
-    specLine.textContent = '通常QRリーダー非対応（独自 1:2:1:2:1 構造）';
+    specLine.textContent = '通常QR・他サイト非対応（onyo専用 1:2:1:2:1 構造）';
+  }
+
+  if (window.SealCode && !window.SealCode.isAuthorizedOrigin()) {
+    showError(
+      `正規ドメイン（${window.SealCode.CANONICAL_SITE_SCOPE}/）以外で開かれているため、生成されるコードは正規サイトでは読み取れません。`
+    );
   }
 
   async function generateCode() {
