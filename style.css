@@ -1168,3 +1168,176 @@ body.reader-page .search-note {
   font-size: 0.94rem;
   text-align: center;
 }
+
+/* ==========================================================================
+   Reader Page — Sharp Dark Design (overrides rounded theme)
+   ========================================================================== */
+html:has(body.reader-page) {
+  background-color: #030405;
+}
+
+body.reader-page {
+  --bg: #030405;
+  --bg-subtle: #070809;
+  --surface: #0a0b0d;
+  --surface-muted: #08090b;
+  --ink: #f2f0ea;
+  --ink-secondary: #9a9da3;
+  --ink-tertiary: #6e7278;
+  --accent: #e8e6df;
+  --accent-hover: #ffffff;
+  --accent-active: #c9c6bc;
+  --accent-soft: rgba(232, 230, 223, 0.08);
+  --border: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.34);
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-pill: 3px;
+  --shadow-md: none;
+  --shadow-btn: none;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 80% 55% at 50% 38%, rgba(255, 255, 255, 0.055), transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(180deg, #050607 0%, #030405 55%, #000000 100%);
+  background-size: auto, 56px 56px, 56px 56px, auto;
+  background-position: center, center, center, center;
+}
+
+body.reader-page .home-center {
+  position: relative;
+  max-width: 400px;
+  gap: 16px;
+  padding: 52px 30px 46px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.014);
+}
+
+body.reader-page .home-center::before,
+body.reader-page .home-center::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+}
+
+body.reader-page .home-center::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--ink);
+  border-left: 2px solid var(--ink);
+}
+
+body.reader-page .home-center::after {
+  right: -1px;
+  bottom: -1px;
+  border-right: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+
+body.reader-page .home-emblem {
+  width: 88px;
+  height: 88px;
+  margin-bottom: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 0;
+  outline: 1px solid rgba(255, 255, 255, 0.08);
+  outline-offset: 7px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink);
+}
+
+body.reader-page .home-emblem svg {
+  width: 52px;
+  height: 52px;
+}
+
+body.reader-page .btn-launch,
+body.reader-page .btn-search-open {
+  max-width: 320px;
+  min-height: 62px;
+  border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  box-shadow: none;
+}
+
+body.reader-page .btn-launch {
+  background: var(--ink);
+  color: #050607;
+}
+
+body.reader-page .btn-launch:hover {
+  background: #ffffff;
+  box-shadow: none;
+  transform: none;
+}
+
+body.reader-page .btn-search-open {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--ink);
+}
+
+body.reader-page .btn-search-open:hover {
+  background: rgba(255, 255, 255, 0.07);
+  transform: none;
+}
+
+body.reader-page .btn-launch:active,
+body.reader-page .btn-search-open:active {
+  transform: none;
+  opacity: 0.82;
+}
+
+body.reader-page .search-screen {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 30%, rgba(255, 255, 255, 0.045), transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    #030405;
+  background-size: auto, 56px 56px, 56px 56px, auto;
+}
+
+body.reader-page .search-topbar {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(3, 4, 5, 0.92);
+}
+
+body.reader-page .search-home-btn,
+body.reader-page .search-input,
+body.reader-page .search-submit-btn {
+  border-radius: 0;
+  letter-spacing: 0.08em;
+}
+
+body.reader-page .search-input {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+body.reader-page .search-input:focus {
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: none;
+}
+
+body.reader-page .search-submit-btn {
+  background: var(--ink);
+  color: #050607;
+}
+
+body.reader-page .search-note {
+  letter-spacing: 0.06em;
+}
+
+body.reader-page .icon-btn,
+body.reader-page .result-card,
+body.reader-page .btn-primary,
+body.reader-page .btn-secondary {
+  border-radius: 0;
+  box-shadow: none;
+}
