@@ -1416,3 +1416,25 @@ body.reader-page .btn-search-open {
   border: 1.5px solid #000;
   border-radius: 0;
 }
+
+/* Lighter home panel so the buttons stand out */
+body.reader-page .home-center {
+  background: rgba(0, 0, 0, 0.16);
+}
+
+body.reader-page .btn-launch,
+body.reader-page .btn-search-open {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+/* Even lighter home panel */
+body.reader-page .home-center {
+  background: rgba(0, 0, 0, 0.06);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+body.reader-page .btn-launch,
+body.reader-page .btn-search-open {
+  background: rgba(0, 0, 0, 0.68);
+}
