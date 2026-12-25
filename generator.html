@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="通常のカメラでは読み取れないSealCode専用2Dコードを作成するページ。入力内容はブラウザ内メモリのみで処理され、保存・送信されません。">
+  <meta name="theme-color" content="#f5f4f0">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='5' fill='%23f5f4f0'/%3E%3Crect x='4' y='4' width='16' height='16' rx='2' stroke='%23172a45' stroke-width='2.4'/%3E%3Crect x='10.2' y='10.2' width='3.6' height='3.6' rx='0.6' fill='%23172a45'/%3E%3C/svg%3E">
+  <title>専用コード作成 — SealCode</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="page-header no-print">
+      <a href="index.html" class="back-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        <span>リーダーに戻る</span>
+      </a>
+      <div class="brand-wordmark">
+        <svg class="brand-glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="3" stroke="currentColor" stroke-width="2.4"/>
+          <rect x="10.2" y="10.2" width="3.6" height="3.6" rx="0.8" fill="currentColor"/>
+        </svg>
+        <span>SEALCODE</span>
+      </div>
+    </header>
+
+    <section class="page-intro no-print">
+      <h1>専用コードを作成する</h1>
+      <p>通常のスマホカメラ（iOSカメラ・Google Lens・一般的なQRアプリ）では何も反応せず、このWebサイトでのみ読み取れる専用コードを生成します。</p>
+    </section>
+
+    <main class="generator-grid">
+      <!-- 入力側 -->
+      <section class="panel no-print" aria-label="コード作成フォーム">
+        <div>
+          <div class="field-header-row">
+            <label for="input-text" class="field-label">埋め込むテキスト</label>
+            <span id="byte-counter" class="byte-counter">0 / 336 bytes</span>
+          </div>
+          <textarea
+            id="input-text"
+            class="text-area"
+            rows="5"
+            placeholder="例：秘密の合言葉は「あかねこ」です。&#10;改行や日本語、絵文字にも対応しています。"
+            autocomplete="off"
+            spellcheck="false"
+          ></textarea>
+        </div>
+
+        <details id="encrypt-details" class="optional-details">
+          <summary>合言葉（パスフレーズ）で暗号化する（任意）</summary>
+          <div class="optional-body">
+            <label for="input-passphrase" class="field-label">合言葉</label>
+            <input
+              id="input-passphrase"
+              type="password"
+              class="text-input"
+              autocomplete="new-password"
+              placeholder="設定すると読み取り時に入力が必要になります"
+            >
+            <p class="field-hint">
+              AES-256-GCM で暗号化します（暗号化時はソルト・認証タグ等で +44 バイト消費します）。空欄のままなら、かざすだけで即座にテキストが表示されます。
+            </p>
+          </div>
+        </details>
+
+        <p id="gen-error" class="inline-error" role="alert" hidden></p>
+
+        <button id="btn-generate" type="button" class="btn btn-primary">
+          専用コードを生成する
+        </button>
+
+        <div class="info-note">
+          <strong>プライバシー設計：</strong>入力したテキストや生成したコード画像は、このページのメモリ上のみで処理されます。サーバー送信やブラウザ保存（localStorage 等）は一切行われません。
+        </div>
+      </section>
+
+      <!-- プレビュー側 -->
+      <section class="panel preview-panel" aria-label="生成された専用コード">
+        <div class="preview-frame">
+          <canvas id="preview-canvas" class="preview-canvas" hidden></canvas>
+          <div id="preview-empty" class="preview-empty">
+            テキストを入力して<br>専用コードを生成してください
+          </div>
+        </div>
+
+        <p id="spec-line" class="spec-line no-print">通常QRリーダー非対応（独自 1:2:1:2:1 構造）</p>
+
+        <div class="preview-actions no-print">
+          <button id="btn-download" type="button" class="btn btn-primary" disabled>
+            PNG画像を保存
+          </button>
+          <button id="btn-print" type="button" class="btn btn-secondary" disabled>
+            印刷する
+          </button>
+        </div>
+
+        <div class="info-note no-print" style="text-align: left; width: 100%;">
+          <strong>独自運用したい場合：</strong>
+          公開リポジトリの <code>codec.js</code> 内にある <code>DEFAULT_APP_KEY</code> を任意の文字列に変更すると、同じプログラムを使った別サイトでも読み取れない完全専用仕様になります。また、<code>generator.html</code> を公開せずに手元だけで生成することもできます。
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="codec.js"></script>
+  <script src="generator.js"></script>
+</body>
+</html>
