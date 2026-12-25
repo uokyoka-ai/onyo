@@ -18,11 +18,8 @@
     btnStartCamera: document.getElementById('btn-start-camera'),
     btnOpenSearch: document.getElementById('btn-open-search'),
     btnSearchHome: document.getElementById('btn-search-home'),
-    btnSearchBack: document.getElementById('btn-search-back'),
     searchForm: document.getElementById('search-form'),
     searchInput: document.getElementById('input-search-query'),
-    searchFrame: document.getElementById('search-frame'),
-    searchPlaceholder: document.getElementById('search-placeholder'),
     btnCloseScanner: document.getElementById('btn-close-scanner'),
     btnToggleTorch: document.getElementById('btn-toggle-torch'),
     btnSwitchCamera: document.getElementById('btn-switch-camera'),
@@ -88,54 +85,21 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 検索画面（結果はサイト内の枠内でのみ表示する）
+  // 検索画面（結果はアプリ内の別画面で開く。ホーム画面追加時は
+  // 範囲外への遷移としてアプリ内ブラウザで開き、「完了」で戻れる）
   // ---------------------------------------------------------------------------
-  let lastSearchQuery = '';
-  let searchFrameDepth = 0;
-  let searchResultsPending = false;
-  let searchBackPending = false;
-
   function openSearch() {
     showScreen('search');
     els.searchInput.focus();
   }
 
   function closeSearch() {
-    lastSearchQuery = '';
-    searchFrameDepth = 0;
-    searchResultsPending = false;
-    searchBackPending = false;
-    els.btnSearchBack.disabled = true;
-    els.searchFrame.src = 'about:blank';
-    els.searchFrame.hidden = true;
-    els.searchPlaceholder.hidden = false;
     els.searchInput.value = '';
     showScreen('home');
   }
 
   function runSearch(query) {
-    lastSearchQuery = query;
-    searchFrameDepth = 0;
-    searchResultsPending = true;
-    searchBackPending = false;
-    els.btnSearchBack.disabled = false;
-    els.searchPlaceholder.hidden = true;
-    els.searchFrame.hidden = false;
-    els.searchFrame.src = 'https://websearch.excite.co.jp/?q=' + encodeURIComponent(query);
-  }
-
-  function searchBack() {
-    if (!lastSearchQuery) return;
-    if (searchFrameDepth > 1) {
-      searchBackPending = true;
-      try {
-        els.searchFrame.contentWindow.history.back();
-        return;
-      } catch (e) {
-        searchBackPending = false;
-      }
-    }
-    runSearch(lastSearchQuery);
+    window.location.href = 'https://www.google.com/search?q=' + encodeURIComponent(query);
   }
 
   // ---------------------------------------------------------------------------
@@ -347,21 +311,6 @@
 
   els.btnSearchHome.addEventListener('click', closeSearch);
 
-  els.btnSearchBack.addEventListener('click', searchBack);
-
-  els.searchFrame.addEventListener('load', () => {
-    if (!lastSearchQuery || els.searchFrame.hidden) return;
-    if (searchBackPending) {
-      searchBackPending = false;
-      searchFrameDepth = Math.max(1, searchFrameDepth - 1);
-    } else if (searchResultsPending) {
-      searchResultsPending = false;
-      searchFrameDepth = 1;
-    } else {
-      searchFrameDepth += 1;
-    }
-  });
-
   els.searchForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const query = els.searchInput.value.trim();
@@ -450,6 +399,5 @@
   window.addEventListener('pagehide', () => {
     stopCamera();
     wipeResultMemory();
-    els.searchFrame.src = 'about:blank';
   });
 })();

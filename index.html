@@ -6,12 +6,18 @@
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="通常のカメラでは読み取れない専用2Dコードを読み取り、テキストを表示するWebリーダー。読み取ったデータは一切保存・蓄積されません。">
   <meta name="theme-color" content="#07090d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SealCode">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon.svg">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='5' fill='%2307090d'/%3E%3Crect x='4' y='4' width='16' height='16' rx='2' stroke='%23e8e6df' stroke-width='2.4'/%3E%3Crect x='10.2' y='10.2' width='3.6' height='3.6' rx='0.6' fill='%23e8e6df'/%3E%3C/svg%3E">
   <title>SealCode — 専用コードリーダー</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261226-search2">
+  <link rel="stylesheet" href="style.css?v=20261226-pwa">
 </head>
 <body class="reader-page">
   <!-- ホーム画面：中央に「カメラを起動する」ボタン -->
@@ -110,20 +116,16 @@
     </div>
   </section>
 
-  <!-- 検索画面（サイト内の枠内でのみ表示し、外部へは開けない） -->
+  <!-- 検索画面（結果はアプリ内の別画面で開き、「完了」で戻れる） -->
   <section id="screen-search" class="screen search-screen" aria-label="検索画面" hidden>
     <div class="search-topbar">
-      <button id="btn-search-back" type="button" class="search-back-btn" disabled>戻る</button>
       <button id="btn-search-home" type="button" class="search-home-btn">ホームに戻る</button>
       <form id="search-form" class="search-form" role="search">
         <input id="input-search-query" type="search" class="search-input" placeholder="検索ワードを入力" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="検索ワード">
         <button id="btn-search-submit" type="submit" class="search-submit-btn">検索</button>
       </form>
     </div>
-    <div class="search-frame-wrap">
-      <p id="search-placeholder" class="search-placeholder">検索ワードを入力してください</p>
-      <iframe id="search-frame" class="search-frame" title="検索結果" sandbox="allow-scripts allow-forms allow-same-origin" referrerpolicy="no-referrer" hidden></iframe>
-    </div>
+    <p class="search-note">検索結果は別画面で開きます。戻るときは画面左上の「完了」を押してください。</p>
   </section>
 
   <!-- 読み取り結果画面（テキストと「ホームに戻る」ボタンのみ表示・メモリ破棄） -->
@@ -165,6 +167,6 @@
   </main>
 
   <script src="codec.js"></script>
-  <script src="app.js?v=20261226-search2"></script>
+  <script src="app.js?v=20261226-pwa"></script>
 </body>
 </html>
