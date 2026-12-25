@@ -1445,3 +1445,12 @@ body.reader-page .home-center {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
+
+/* Keep top buttons clear of the status bar in standalone app display */
+body.reader-page .scanner-overlay {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 32px);
+}
+
+body.reader-page .search-topbar {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 32px);
+}
