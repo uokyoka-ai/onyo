@@ -1454,3 +1454,152 @@ body.reader-page .scanner-overlay {
 body.reader-page .search-topbar {
   padding-top: calc(env(safe-area-inset-top, 0px) + 32px);
 }
+
+/* Design refresh 2026-12-29: reference-led polish (recent.design / motionin.design / landdding)
+   Keeps the established rules: sharp, dark, square black-bordered buttons,
+   near-transparent home panel, no extra text or white frame lines. */
+body.reader-page {
+  --signal: #ff2a4d;
+  --signal-soft: rgba(255, 42, 77, 0.16);
+}
+
+@keyframes reader-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes reader-scan {
+  0% { top: 6%; opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { top: 92%; opacity: 0; }
+}
+
+body.reader-page .home-emblem {
+  animation: reader-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+body.reader-page .btn-launch {
+  animation: reader-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+body.reader-page .btn-search-open {
+  animation: reader-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+body.reader-page .btn-launch,
+body.reader-page .btn-search-open {
+  position: relative;
+  transition: background-color 0.25s ease, transform 0.18s ease, opacity 0.18s ease;
+}
+
+body.reader-page .btn-launch::before,
+body.reader-page .btn-search-open::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--signal);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+body.reader-page .btn-launch:hover,
+body.reader-page .btn-search-open:hover {
+  background: rgba(0, 0, 0, 0.82);
+}
+
+body.reader-page .btn-launch:hover::before,
+body.reader-page .btn-search-open:hover::before,
+body.reader-page .btn-launch:active::before,
+body.reader-page .btn-search-open:active::before {
+  opacity: 1;
+}
+
+body.reader-page .btn-launch:active,
+body.reader-page .btn-search-open:active {
+  transform: translateY(1px);
+  opacity: 1;
+}
+
+body.reader-page button:focus-visible,
+body.reader-page input:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+body.reader-page .search-input {
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+body.reader-page .search-input:focus {
+  border-color: var(--signal);
+  background: rgba(0, 0, 0, 0.72);
+}
+
+body.reader-page .search-submit-btn {
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body.reader-page .search-submit-btn:hover {
+  background: var(--signal);
+  color: #ffffff;
+}
+
+body.reader-page .search-home-btn {
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+body.reader-page .search-home-btn:hover {
+  border-color: var(--signal);
+  background: var(--signal-soft);
+}
+
+body.reader-page .viewfinder {
+  border-radius: 0;
+}
+
+body.reader-page .viewfinder::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--signal), transparent);
+  animation: reader-scan 2.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+body.reader-page .vf-corner {
+  border-radius: 0;
+}
+
+body.reader-page .result-card {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(5, 6, 7, 0.92);
+}
+
+body.reader-page .decoded-text {
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+}
+
+body.reader-page .btn-primary {
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body.reader-page .btn-primary:hover {
+  background: var(--signal);
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.reader-page .home-emblem,
+  body.reader-page .btn-launch,
+  body.reader-page .btn-search-open,
+  body.reader-page .viewfinder::after {
+    animation: none;
+  }
+}
